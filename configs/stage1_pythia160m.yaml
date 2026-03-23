@@ -6,6 +6,7 @@ model:
   dtype: bfloat16
 dataset:
   dataset_name: allenai/c4
+  dataset_config_name: en
   dataset_split: train[:100]
   text_field: text
   num_samples: 50

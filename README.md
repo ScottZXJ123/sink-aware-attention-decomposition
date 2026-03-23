@@ -30,7 +30,7 @@ pip install -r requirements.txt
 ## Stage 1
 
 ```bash
-python scripts/run_stage1.py --config configs/stage1_pythia160m.yaml
+python -m scripts.run_stage1 --config configs/stage1_pythia160m.yaml
 ```
 
 Outputs:
@@ -47,7 +47,7 @@ Outputs:
 ## Stage 2
 
 ```bash
-python scripts/run_stage2.py --config configs/stage2_pythia160m.yaml
+python -m scripts.run_stage2 --config configs/stage2_pythia160m.yaml
 ```
 
 Outputs:
