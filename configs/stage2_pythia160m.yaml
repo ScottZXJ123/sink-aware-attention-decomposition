@@ -1,16 +1,18 @@
 seed: 13
 device: cuda
-output_dir: outputs/stage2_pythia160m
+output_dir: /tmp/outputs/stage2_pythia160m
 model:
   name: EleutherAI/pythia-160m
   dtype: bfloat16
 dataset:
   dataset_name: allenai/c4
   dataset_config_name: en
-  dataset_split: train[:20]
+  dataset_split: train
   text_field: text
   num_samples: 20
   seed: 13
+  streaming: true
+  shuffle_buffer_size: 1000
 stage2:
   layer: 8
   head: 3

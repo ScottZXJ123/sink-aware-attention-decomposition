@@ -32,6 +32,26 @@ class HookedCausalLM:
         self.device = device
         self.model_name = model_name
 
+    def _attention_geometry(self, attention: torch.nn.Module) -> tuple[int, int]:
+        num_heads = getattr(attention, "num_attention_heads", None)
+        if num_heads is None:
+            num_heads = getattr(attention, "num_heads", None)
+        if num_heads is None:
+            num_heads = getattr(self.model.config, "num_attention_heads", None)
+        if num_heads is None:
+            raise AttributeError("Could not determine attention head count")
+
+        head_size = getattr(attention, "head_size", None)
+        if head_size is None:
+            hidden_size = getattr(attention, "hidden_size", None)
+            if hidden_size is None:
+                hidden_size = getattr(self.model.config, "hidden_size", None)
+            if hidden_size is None:
+                raise AttributeError("Could not determine attention hidden size")
+            head_size = hidden_size // num_heads
+
+        return int(num_heads), int(head_size)
+
     def tokenize(self, texts: Sequence[str], max_length: int) -> dict:
         return self.tokenizer(
             list(texts),
@@ -59,8 +79,7 @@ class HookedCausalLM:
                 with torch.no_grad():
                     normed = layer.input_layernorm(layer_input)
                     qkv = layer.attention.query_key_value(normed)
-                num_heads = layer.attention.num_attention_heads
-                head_size = layer.attention.head_size
+                num_heads, head_size = self._attention_geometry(layer.attention)
                 qkv = qkv.view(1, seq_len, num_heads, 3 * head_size)
                 query, key, value = torch.chunk(qkv, 3, dim=-1)
                 records.append(

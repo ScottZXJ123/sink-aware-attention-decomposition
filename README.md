@@ -30,8 +30,10 @@ pip install -r requirements.txt
 ## Stage 1
 
 ```bash
-python -m scripts.run_stage1 --config configs/stage1_pythia160m.yaml
+HF_HOME=/tmp/.hf_home python -m scripts.run_stage1 --config configs/stage1_pythia160m.yaml
 ```
+
+The example config writes outputs to `/tmp/outputs/stage1_pythia160m`.
 
 Outputs:
 
@@ -47,8 +49,10 @@ Outputs:
 ## Stage 2
 
 ```bash
-python -m scripts.run_stage2 --config configs/stage2_pythia160m.yaml
+HF_HOME=/tmp/.hf_home python -m scripts.run_stage2 --config configs/stage2_pythia160m.yaml
 ```
+
+The example config writes outputs to `/tmp/outputs/stage2_pythia160m`.
 
 Outputs:
 
@@ -63,11 +67,11 @@ Outputs:
 
 ```bash
 python scripts/summarize_results.py \
-  --stage1-dir outputs/stage1_pythia160m \
-  --stage2-dir outputs/stage2_pythia160m
+  --stage1-dir /tmp/outputs/stage1_pythia160m \
+  --stage2-dir /tmp/outputs/stage2_pythia160m
 ```
 
-This writes `outputs/stage2_pythia160m/result_summary.md`.
+This writes `/tmp/outputs/stage2_pythia160m/result_summary.md`.
 
 ## Notes
 

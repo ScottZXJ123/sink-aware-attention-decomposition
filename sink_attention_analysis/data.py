@@ -12,9 +12,19 @@ def load_text_samples(
     num_samples: int,
     seed: int,
     dataset_config_name: str | None = None,
+    streaming: bool = False,
+    shuffle_buffer_size: int = 1000,
 ) -> List[str]:
-    dataset = load_dataset(dataset_name, dataset_config_name, split=dataset_split)
-    shuffled = dataset.shuffle(seed=seed)
+    dataset = load_dataset(
+        dataset_name,
+        dataset_config_name,
+        split=dataset_split,
+        streaming=streaming,
+    )
+    if streaming:
+        shuffled = dataset.shuffle(seed=seed, buffer_size=shuffle_buffer_size)
+    else:
+        shuffled = dataset.shuffle(seed=seed)
     texts: List[str] = []
     for row in shuffled:
         text = row[text_field]
