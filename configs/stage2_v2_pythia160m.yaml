@@ -1,0 +1,23 @@
+base_seed: 13
+device: cuda
+output_dir: outputs/stage2_v2_pythia160m
+model:
+  name: EleutherAI/pythia-160m
+  dtype: bfloat16
+dataset:
+  dataset_name: allenai/c4
+  dataset_split: train[:2000]
+  text_field: text
+  num_samples: 512
+  seed: 13
+stage2_v2:
+  seeds: [13, 17, 23, 29, 31]
+  layers: [0, 4, 8, 11]
+  heads: [0, 3, 7]
+  s_values: [0, 1, 2, 4, 8, 16, 32, 64]
+  m_values: [16, 32, 64, 128, 256, 512]
+  n_values: [512, 1024, 2048, 4096]
+  selection_types: [prefix, random, oracle]
+  sequences_per_n: 4
+  plot_fixed_m: 128
+  include_mean_row_cosine: true
